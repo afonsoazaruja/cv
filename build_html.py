@@ -48,7 +48,8 @@ def entry(title: str, entry: dict, sub: str = '') -> str:
     if title:
         parts.append(f'<header><h3>{inline(title)}</h3>' + (f'<time>{when(entry)}</time>' if when(entry) else '') + '</header>')
     if sub:
-        parts.append(f'<p class="sub">{inline(sub)}</p>')
+        # Without a title the line continues the entry above (a second client), so match its summary style.
+        parts.append(f'<p class="sub">{inline(sub)}</p>' if title else f'<p>{inline(sub)}</p>')
     if entry.get('summary'):
         parts.append(f'<p>{inline(entry["summary"])}</p>')
     if entry.get('highlights'):
