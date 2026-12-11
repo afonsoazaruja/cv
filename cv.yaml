@@ -1,6 +1,6 @@
 cv:
   name: Afonso Carraça Azaruja
-  headline: Software Developer
+  headline: Software Engineer
   location: Lisbon, Portugal
   email: work@afonsoazaruja.com
   website: https://afonsoazaruja.com/
@@ -69,6 +69,8 @@ design:
     size: a4
     top_margin: 0.6in
     bottom_margin: 0.6in
+  sections:
+    show_time_spans_in: [Experience, Experiência]  # one per language
 locale:
   language: english
 settings:

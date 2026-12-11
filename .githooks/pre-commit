@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuse a commit that leaves a translation (cv.<lang>.yaml) behind cv.yaml.
+# Enabled per clone with: git config core.hooksPath .githooks
+exec ./check_translations.py

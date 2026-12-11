@@ -1,0 +1,84 @@
+# translated-from: cv.yaml sha256 e1c084347b36c0e1dfa2101dbaa0efc6e09ed78186c5ab64ba96484118db2890
+# Portuguese version of cv.yaml. Same entries in the same order; only the text changes.
+# After editing cv.yaml, update this file and run ./check_translations.py --accept.
+cv:
+  name: Afonso Carraça Azaruja
+  headline: Engenheiro de Software
+  location: Lisboa, Portugal
+  email: work@afonsoazaruja.com
+  website: https://afonsoazaruja.com/
+  social_networks:
+    - network: LinkedIn
+      username: afonsoazaruja
+    - network: GitHub
+      username: afonsoazaruja
+  sections:
+    Experiência:
+      - company: '[Stratesys](https://www.stratesys-ts.com/)'
+        position: Consultor Técnico — Programador SAP ABAP/CAP/CPI
+        start_date: 2024-09
+        end_date: present
+        summary: 'Cliente: operador de infraestruturas de telecomunicações'
+        highlights:
+          - Principal contribuidor de uma plataforma de faturação e gestão de contratos desenvolvida com SAP CAP (Node.js), SAPUI5/Fiori e SAP HANA Cloud em SAP BTP.
+          - Passei a tarificação e as atualizações massivas de preços para jobs CAP em background, sincronizados em lotes com o Salesforce via SAP Integration Suite.
+          - Modelei processos de negócio de ponta a ponta, desde tabelas e procedimentos SQLScript em HANA até serviços CDS, OData V4 e apps Fiori.
+          - Integrei SAP S/4HANA e SAP RE por OData com o SAP Cloud SDK; acrescentei monitorização de utilizadores reais com OpenTelemetry e SAP Cloud Logging.
+      - company: ''
+        position: 'Cliente: operador de telecomunicações'
+        highlights:
+          - Desenvolvi uma aplicação CAP (Node.js, PostgreSQL) em SAP BTP que substituiu um processo SAP à medida para contabilizar e faturar comissões de distribuidores.
+          - 'Desenhei iFlows no Integration Suite: ingestão e escrita em BigQuery, entrega de PDFs por SFTP via Cloud Connector e e-mails em fila JMS com novas tentativas.'
+          - Desenvolvi a parte ABAP (Adobe Forms, OData Gateway, vistas CDS) e a contabilização em SAP ECC com idempotência, bloqueios e jobs de recuperação.
+    Formação:
+      - institution: '[Instituto Superior Técnico](https://tecnico.ulisboa.pt/pt/)'
+        area: Engenharia Informática e de Computadores
+        degree: Lic.
+        start_date: 2021-09
+        end_date: 2024-07
+        location: Lisboa, Portugal
+    Certificações:
+      - name: '[SAP Certified – Joule Studio Developer](https://www.credly.com/badges/3de7542c-cea7-4275-aaa6-c6e31823bd24)'
+        date: 2026-11
+    Projetos:
+      - name: '[Recorte e redimensionamento de imagens no Zulip](https://github.com/zulip/zulip/pull/30280)'
+        start_date: 2024-05
+        end_date: 2024-07
+        summary: Contribuição open source para o Zulip, um chat de equipa com quase 1 milhão de linhas.
+        highlights:
+          - Construí, em par, a primeira versão do recorte e redimensionamento de fotos de perfil (~1000 linhas em TypeScript, JavaScript, Handlebars e CSS).
+          - Tive uma [correção aceite](https://github.com/zulip/zulip/pull/29337) para uma sombra a mais nas pré-visualizações de links.
+          - Segui as regras de código e a disciplina de commits exigentes do Zulip.
+      - name: '[HumanaEthica](https://github.com/afonsoazaruja/HumanaEthica)'
+        start_date: 2024-02
+        end_date: 2024-04
+        summary: App web de voluntariado, feita numa equipa de sete em Engenharia de Software no IST.
+        highlights:
+          - Implementei candidaturas, seleção de instituições e avaliação de voluntários, full stack em Java, Groovy e Vue.
+          - Trabalhei com Agile, quadros de issues no GitLab, testes automáticos e Docker.
+      - name: '[Maratona solidária](https://afonsoazaruja.com/projects/charity-marathon/)'
+        date: 2025-05
+        summary: Co-organizei uma corrida de 42 km com cerca de 30 pessoas, que angariou 300 € e comida para a ReFood.
+    Competências:
+      - label: Linguagens
+        details: ABAP, Java, JavaScript, TypeScript, Python, C, C++, SQL, HTML, CSS
+      - label: Ferramentas
+        details: SAP BTP, SAP CAP, SAPUI5/Fiori, SAP Integration Suite (CPI), SAP HANA Cloud, PostgreSQL, Git, Docker, Linux
+      - label: Idiomas
+        details: Português (nativo), Inglês (C2), Espanhol (B1), Alemão (A1)
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 0.6in
+    bottom_margin: 0.6in
+  sections:
+    show_time_spans_in: [Experience, Experiência]  # one per language
+locale:
+  language: portuguese
+settings:
+  render_command:
+    output_folder: dist
+    typst_path: dist/afonso-azaruja-cv-pt.typ
+    pdf_path: dist/afonso-azaruja-cv-pt.pdf
+    dont_generate_png: true

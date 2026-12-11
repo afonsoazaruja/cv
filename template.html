@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{name}} — CV</title>
-<meta name="description" content="CV of {{name}}, {{headline}} in {{location}}.">
-<link rel="canonical" href="https://cv.afonsoazaruja.com/">
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
 <link rel="alternate" type="application/pdf" href="{{pdf}}">
 <script type="application/ld+json">{{jsonld}}</script>
 <style>
@@ -14,6 +15,11 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
   a { color: var(--link); text-underline-offset: 2px; }
+  .lang { float: right; display: flex; margin: 4px 0 0 16px; border: 1px solid var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; }
+  .lang a { padding: 4px 10px; color: var(--ink); text-decoration: none; }
+  .lang a + a { border-left: 1px solid var(--ink); }
+  .lang a:hover { background: var(--rule); }
+  .lang a[aria-current] { background: var(--ink); color: var(--bg); }
   h1 { margin: 0; font-size: 34px; line-height: 1.1; }
   .headline { margin: 6px 0 0; font-size: 18px; color: var(--muted); }
   .contact { margin: 12px 0 0; color: var(--muted); }
@@ -35,19 +41,20 @@
   dd { margin: 0; }
   footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
   @media (max-width: 520px) { dl div { grid-template-columns: 1fr; gap: 0; } }
-  @media print { .pdf, footer { display: none; } main { padding: 0; } a { color: inherit; } }
+  @media print { .pdf, .lang, footer { display: none; } main { padding: 0; } a { color: inherit; } }
 </style>
 </head>
 <body>
 <main>
   <header>
+    <nav class="lang" aria-label="{{toggle_label}}">{{toggle}}</nav>
     <h1>{{name}}</h1>
     <p class="headline">{{headline}}</p>
     <p class="contact">{{location}} · {{links}}</p>
-    <a class="pdf" href="{{pdf}}" download>Download PDF</a>
+    <a class="pdf" href="{{pdf}}" download>{{download}}</a>
   </header>
   {{body}}
-  <footer>Updated {{updated}} · <a href="https://afonsoazaruja.com/">afonsoazaruja.com</a></footer>
+  <footer>{{updated}} ·<a href="https://afonsoazaruja.com/">afonsoazaruja.com</a></footer>
 </main>
 </body>
 </html>
