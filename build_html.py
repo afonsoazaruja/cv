@@ -38,11 +38,15 @@ def month(value) -> str:
 def when(entry: dict) -> str:
     if entry.get('date'):
         return month(entry['date'])
+    if not entry.get('start_date'):
+        return ''
     return f"{month(entry['start_date'])} – {month(entry['end_date'])}"
 
 
 def entry(title: str, entry: dict, sub: str = '') -> str:
-    parts = [f'<article><header><h3>{inline(title)}</h3><time>{when(entry)}</time></header>']
+    parts = ['<article>']
+    if title:
+        parts.append(f'<header><h3>{inline(title)}</h3>' + (f'<time>{when(entry)}</time>' if when(entry) else '') + '</header>')
     if sub:
         parts.append(f'<p class="sub">{inline(sub)}</p>')
     if entry.get('summary'):
@@ -64,7 +68,8 @@ def main() -> None:
     sections = [
         ('Experience', [entry(e['company'], e, e['position']) for e in s['experience']]),
         ('Education', [entry(e['institution'], e, f"{e['degree']} in {e['area']}") for e in s['education']]),
-        ('Projects', [entry(p['name'], p) for p in s['projects']]),
+        ('Certifications', [entry(c['name'], c) for c in s.get('certifications', [])]),
+        ('Projects',[entry(p['name'], p) for p in s['projects']]),
     ]
     body = ''.join(f'<section><h2>{t}</h2>{"".join(items)}</section>' for t, items in sections)
     body += '<section><h2>Skills</h2><dl>' + ''.join(

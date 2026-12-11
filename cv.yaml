@@ -15,17 +15,28 @@ cv:
         position: Technical Consultant — SAP ABAP/CAP/CPI Developer
         start_date: 2024-09
         end_date: present
+        summary: 'Client: telecom infrastructure operator'
         highlights:
-          - Build full-stack applications with the SAP Cloud Application Programming Model (CAP) on the backend and SAPUI5/Fiori on the frontend.
-          - Design integration flows in SAP Cloud Integration (CPI) that connect multiple systems.
-          - Develop ABAP on SAP backend systems.
+          - Main contributor to a billing and contract platform built with SAP CAP (Node.js), SAPUI5/Fiori and SAP HANA Cloud on SAP BTP.
+          - Moved long-running pricing and bulk price updates to CAP background jobs, synced to Salesforce in batches through SAP Integration Suite.
+          - Modelled business processes end to end, from HANA tables and SQLScript procedures to CDS services, OData V4 and Fiori apps.
+          - Integrated SAP S/4HANA and SAP RE over OData with SAP Cloud SDK; added real-user monitoring with OpenTelemetry and SAP Cloud Logging.
+      - company: ''
+        position: 'Client: telecom operator'
+        highlights:
+          - Built a CAP application (Node.js, PostgreSQL) on SAP BTP that replaced a custom SAP process for posting and invoicing distributor commissions.
+          - Designed Integration Suite iFlows for BigQuery ingestion and write-back, PDF delivery over SFTP via Cloud Connector, and JMS-queued emails with retries.
+          - Developed the ABAP side (Adobe Forms, OData Gateway, CDS views) and retry-safe posting to SAP ECC with idempotency, locks and scheduled recovery jobs.
     education:
-      - institution: Instituto Superior Técnico
+      - institution: '[Instituto Superior Técnico](https://tecnico.ulisboa.pt/pt/)'
         area: Computer Science and Engineering
         degree: BSc
         start_date: 2021-09
         end_date: 2024-07
         location: Lisbon, Portugal
+    certifications:
+      - name: '[SAP Certified – Joule Studio Developer](https://www.credly.com/badges/3de7542c-cea7-4275-aaa6-c6e31823bd24)'
+        date: 2026-11
     projects:
       - name: '[Image cropping and scaling for Zulip](https://github.com/zulip/zulip/pull/30280)'
         start_date: 2024-05
@@ -49,11 +60,15 @@ cv:
       - label: Languages
         details: ABAP, Java, JavaScript, TypeScript, Python, C, C++, SQL, HTML, CSS
       - label: Tools
-        details: SAP CAP, SAPUI5/Fiori, SAP CPI, Git, Docker, Linux
+        details: SAP BTP, SAP CAP, SAPUI5/Fiori, SAP Integration Suite (CPI), SAP HANA Cloud, PostgreSQL, Git, Docker, Linux
       - label: Spoken
         details: Portuguese (native), English (C2), Spanish (B1), German (A1)
 design:
   theme: classic
+  page:
+    size: a4
+    top_margin: 0.6in
+    bottom_margin: 0.6in
 locale:
   language: english
 settings:
